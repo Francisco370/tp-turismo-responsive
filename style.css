@@ -1,0 +1,317 @@
+/* =========================================
+   VARIABLES CSS (CUSTOM PROPERTIES) Y TEMA
+   ========================================= */
+:root {
+    --color-fondo: #121212; /* Gris clarito para el fondo de la página */
+    --color-tarjetas: #1e1e1e; /* Cajas blancas (tarjetas, form, tabla) */
+    --color-texto: #e0e0e0; /* Texto normal oscuro */
+    --color-titulos: #2c3e50; /* Azul oscuro para los títulos h2 */
+}
+
+/* Al activar el Modo Oscuro, solo cambian las partes claras */
+body.dark-mode {
+    --color-fondo: #f4f4f4; /* Fondo de pantalla oscuro */
+    --color-tarjetas: #ffffff; /* Tarjetas en gris oscuro */
+    --color-texto: #333333; /* Texto gris claro para leer bien */
+    --color-titulos: #f39c12; /* Los títulos azules pasan a naranja para resaltar */
+}
+
+/* Le decimos al body que escuche a las variables */
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+
+
+/* =========================================
+   1. RESET BÁSICO Y MODELO DE CAJAS
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   4. SECCIÓN HERO (VIDEO Y OVERLAY)
+   ========================================= */
+#hero {
+    position: relative; /* Es el "ancla" para el video y la capa oscura */
+    height: 80vh; /* vh = Viewport Height. 80vh significa que ocupa el 80% del alto de tu pantalla */
+    width: 100%;
+    display: flex;
+    align-items: center; /* Centra el texto verticalmente */
+    justify-content: center; /* Centra el texto horizontalmente */
+    overflow: hidden; /* Si el video es muy grande, recorta lo que sobra para que no rompa la página */
+}
+
+/* Estilos para el video de fondo */
+.video-fondo {
+    position: absolute; /* Lo "despegamos" para mandarlo al fondo */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* hace que el video llene toda la caja sin aplastarse ni estirarse */
+    z-index: -1; /* El z-index maneja la profundidad (3D). Un número negativo lo manda bien al fondo. */
+}
+
+/* CREAR UNA CAPA OSCURA (Overlay) */
+/* Usamos el pseudo-elemento ::after para crear una "caja fantasma" sobre el video sin tocar el HTML */
+#hero::after {
+    content: ""; /* Obligatorio para que exista */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Negro con 50% de transparencia */
+    z-index: 0; /* Se pone ENCIMA del video (-1) pero DEBAJO del texto (1) */
+}
+
+/* El texto que va por encima */
+.hero-contenido {
+    position: relative;
+    z-index: 1; /* Al ser el número más alto, se asegura de estar arriba de todo */
+    text-align: center;
+    color: #ffffff;
+}
+
+.texto-animado {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+
+/* EFECTO HOVER PARA LAS TARJETAS (Paso 3) */
+.tarjeta-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+.tarjeta-hover:hover {
+    transform: translateY(-10px); 
+    box-shadow: 0 12px 20px rgba(0,0,0,0.2) !important; 
+}
+
+
+/* =========================================
+   9. ACCESIBILIDAD (FOCUS STATE)
+   ========================================= */
+
+/* Esta regla se aplica cuando uno navega con la tecla Tab */
+a:focus, 
+button:focus, 
+input:focus {
+    /* Le sacamos el borde que pone el navegador por defecto */
+    outline: none; 
+    
+    /* Le agregamos nuestro propio borde: 3px de grosor, línea sólida, color naranja */
+    outline: 3px solid #f39c12; 
+    
+    outline-offset: 4px; 
+}
+
+/* mejoramos un poco los inputs del formulario del Footer */
+footer input[type="email"] {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+
+footer button {
+    padding: 10px 20px;
+    background-color: #f39c12;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+footer button:hover {
+    background-color: #d68910; /* Un naranja un poco más oscuro al pasar el mouse */
+}
+
+/* =========================================
+   SPRITE CSS PARA REDES SOCIALES
+   ========================================= */
+.icono-sprite {
+    display: inline-block;
+    width: 40px;  /* El ancho de UN solo icono */
+    height: 40px; /* El alto del icono */
+    
+    /* Tendrás que conseguir/crear esta imagen y guardarla en tu carpeta img/ */
+    background-image: url('img/redes-sprite.png'); 
+    background-repeat: no-repeat;
+    
+    transition: transform 0.3s ease;
+}
+
+.icono-sprite:hover {
+    transform: scale(1.1); /* Que el icono se agrande un poquito al pasar el mouse */
+}
+
+/* Usamos background-position para desplazar la imagen larga y mostrar el icono correcto */
+/* El profe pide esto específicamente para aprobar */
+.facebook  { background-position: 0px 0px; } 
+.instagram { background-position: -40px 0px; } /* Movemos la imagen 40px a la izquierda */
+.twitter   { background-position: -80px 0px; } /* Movemos la imagen 80px a la izquierda */
+
+
+/* =========================================
+   EFECTOS DE ZOOM (DESTINOS)
+   ========================================= */
+.imagen-zoom {
+    transition: transform 0.5s ease;
+}
+
+/* Esta clase 'haciendo-zoom' se la inyectamos con jQuery en el Paso 5.2 */
+.caja-zoom.haciendo-zoom .imagen-zoom {
+    transform: scale(1.1); /* Agranda la imagen un 10% */
+}
+
+/* El texto empieza abajo e invisible */
+.overlay-texto {
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+}
+
+/* Al pasar el mouse, el texto sube y se hace visible */
+.caja-zoom.haciendo-zoom .overlay-texto {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   13. PÁGINA AGENCIAS - TARJETAS 3D FLIP
+   ========================================= */
+
+#agencias-perfiles {
+    padding: 60px 40px;
+    text-align: center;
+}
+
+#agencias-perfiles h2 {
+    font-size: 36px;
+    color: #2c3e50;
+    margin-bottom: 40px;
+}
+
+.contenedor-agencias {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap; /* Si agregan muchas, bajan a la siguiente línea */
+}
+
+/* LA CAJA PRINCIPAL Y LA PERSPECTIVA */
+.flip-card {
+    background-color: transparent;
+    width: 300px;
+    height: 350px;
+    /* La perspectiva le da el efecto 3D. 
+       Un número más chico hace un giro más exagerado. 1000px es ideal. */
+    perspective: 1000px; 
+}
+
+/* EL MOTOR QUE GIRA */
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s; /* El giro dura casi un segundo */
+    transform-style: preserve-3d; /* Permite que los elementos hijos vivan en el espacio 3D */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border-radius: 15px;
+}
+
+.flip-card {
+    cursor: pointer; /* Muestra la manito al pasar el mouse */
+    perspective: 1000px;
+    /* ... deja el resto de propiedades de flip-card iguales ... */
+}
+
+/* jQuery agrega esta clase 'girar' al hacer clic */
+.flip-card-inner.girar {
+    transform: rotateY(180deg);
+}
+
+/* CONFIGURACIÓN COMPARTIDA DE FRENTE Y DORSO */
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    /* backface-visibility esconde la parte de atrás de un elemento cuando está girado */
+    backface-visibility: hidden; 
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* DISEÑO DEL FRENTE */
+.flip-card-front {
+    background-color: #fff;
+}
+
+.flip-card-front img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.flip-card-front h3 {
+    margin-top: 25px;
+    color: #2c3e50;
+}
+
+/* DISEÑO DEL DORSO */
+.flip-card-back {
+    background-color: #2c3e50; /* Fondo oscuro elegante */
+    color: white;
+    /* Al dorso ya lo arrancamos rotado 180 grados, para que quede espaldas con espaldas con el frente */
+    transform: rotateY(180deg); 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.flip-card-back p {
+    margin: 15px 0;
+    font-size: 14px;
+    color: #ccc;
+}
+
+.btn-contacto {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #f39c12;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-contacto:hover {
+    background-color: #d68910;
+}
+
+/* EFECTO PARA EL MÓDULO DE PHISHING */
+.trampa-phishing {
+    transition: all 0.3s ease;
+}
+.trampa-phishing:hover {
+    box-shadow: 0 0 8px rgba(220, 53, 69, 0.5); /* Un resplandor rojo suave al pasar el mouse */
+    border-radius: 4px;
+}

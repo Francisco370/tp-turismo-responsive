@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turismo | Contacto</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg" style="background-color: #2c3e50;" data-bs-theme="dark">
+            <div class="container-fluid px-4">
+        
+                <a class="navbar-brand logo-contenedor" href="index.html">
+                    <svg width="140" height="35" viewBox="0 0 160 40" xmlns="http://www.w3.org/2000/svg">
+                        <text x="0" y="30" font-family="'Arial', sans-serif" font-size="28" font-weight="bold" fill="#ffffff">Turismo</text>
+                        <circle cx="130" cy="20" r="12" fill="#f39c12" class="sol-animado" />
+                    </svg>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacion" aria-controls="menuNavegacion" aria-expanded="false" aria-label="Desplegar menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuNavegacion">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-3 align-items-center">
+            
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html"><i class="bi bi-house-door"></i> Inicio</a>
+                        </li>
+            
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-compass"></i> Explorar
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><h6 class="dropdown-header">Destinos</h6></li>
+                                <li><a class="dropdown-item" href="destinos.html">Norte Argentino</a></li>
+                                <li><a class="dropdown-item" href="destinos.html">Patagonia</a></li>
+                                <li><a class="dropdown-item" href="destinos.html">Cuyo</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="agencias.html"><i class="bi bi-building"></i> Agencias</a></li>
+                                <li><a class="dropdown-item" href="precios.html"><i class="bi bi-tags"></i> Precios</a></li>
+                            </ul>
+                        </li>
+            
+                        <li class="nav-item">
+                            <a class="nav-link" href="blog.html"><i class="bi bi-journal-text"></i> Blog</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="contacto.html"><i class="bi bi-envelope"></i> Contacto</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <button id="btn-tema" class="btn btn-outline-warning rounded-circle ms-lg-3" aria-label="Cambiar modo oscuro">
+                                <i class="bi bi-moon-fill"></i>
+                            </button>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="seccion-blog" class="container py-5">
+            <h2 class="text-center mb-5" style="color: var(--color-titulos);">Blog del Viajero</h2>
+
+            <div class="mb-5 d-flex justify-content-center gap-2 flex-wrap" id="filtros-blog">
+                <button class="btn btn-warning text-white fw-bold activo" data-filtro="todos">Todos</button>
+                <button class="btn btn-outline-secondary fw-bold" data-filtro="consejos">Consejos</button>
+                <button class="btn btn-outline-secondary fw-bold" data-filtro="experiencias">Experiencias</button>
+            </div>
+
+            <div class="row g-4">
+                
+                <article class="col-12 articulo-blog experiencias animacion-scroll">
+                    <div class="card border-0 shadow-sm flex-md-row h-100 overflow-hidden">
+                        <img src="img/perito-moreno.jpg" class="card-img-left" alt="Perito Moreno" style="width: 100%; max-width: 500px; object-fit: cover;">
+                        <div class="card-body p-4 p-md-5 d-flex flex-column justify-content-center">
+                            <span class="badge bg-warning text-dark mb-3 align-self-start">Experiencias</span>
+                            <h3 class="card-title fw-bold">Mi primer trekking en el Perito Moreno</h3>
+                            <p class="card-text text-muted">Una aventura inolvidable caminando sobre el hielo milenario de la Patagonia. Te cuento cómo prepararte para esta experiencia única en la vida y qué ropa llevar.</p>
+                            <p class="text-muted small mt-auto mb-0"><i class="bi bi-calendar3"></i> 22 Abril 2026 | Por Laura</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="col-12 col-md-6 articulo-blog consejos animacion-scroll">
+                    <div class="card border-0 shadow-sm h-100">
+                        <img src="img/jujuy.jpg" class="card-img-top" alt="Norte" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <span class="badge bg-info text-dark mb-2">Consejos</span>
+                            <h4 class="card-title fw-bold">Qué llevar en la mochila para el Norte</h4>
+                            <p class="card-text text-muted">El clima en la Puna puede ser engañoso. Descubrí los imprescindibles para tu viaje.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="col-12 col-md-6 articulo-blog experiencias animacion-scroll">
+                    <div class="card border-0 shadow-sm h-100">
+                        <img src="img/mendoza.jpg" class="card-img-top" alt="Mendoza" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4 d-flex flex-column">
+                            <span class="badge bg-warning text-dark mb-2 align-self-start">Experiencias</span>
+                            <h4 class="card-title fw-bold">Ruta del Vino en bicicleta</h4>
+                            <p class="card-text text-muted">Recorriendo bodegas mendocinas sobre dos ruedas.</p>
+                            
+                            <hr class="mt-auto">
+                            
+                            <h5 class="h6">Comentarios (<span id="contador-comentarios">1</span>)</h5>
+                            
+                            <div id="caja-comentarios" class="mb-3" style="max-height: 120px; overflow-y: auto;">
+                                <div class="bg-light p-2 rounded mb-2 small border">
+                                    <strong>Marcos:</strong> ¡Qué buena idea! Lo voy a sumar a mi itinerario.
+                                </div>
+                            </div>
+                            
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="input-comentario" class="form-control" placeholder="Dejá un comentario...">
+                                <button class="btn btn-warning text-white fw-bold" id="btn-comentar">Publicar</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function revelar() {
+            var elementos = document.querySelectorAll(".reveal");
+            for (var i = 0; i < elementos.length; i++) {
+                var alturaVentana = window.innerHeight;
+                var distanciaTop = elementos[i].getBoundingClientRect().top;
+                var puntoAparicion = 150; // Se revela cuando está a 150px de entrar a la pantalla
+                
+                if (distanciaTop < alturaVentana - puntoAparicion) {
+                    elementos[i].classList.add("activo");
+                }
+            }
+        }
+        // Le decimos al navegador que ejecute la función cuando se hace scroll
+        window.addEventListener("scroll", revelar);
+        // La ejecutamos una vez al cargar por si los elementos ya están en pantalla
+        revelar();
+    </script>
+
+    <footer class="pt-5 pb-3" style="background-color: #2c3e50; color: #ffffff;">
+        <div class="container">
+            <div class="row g-4 justify-content-between">
+                
+                <div class="col-12 col-md-4">
+                    <h3 class="h5 mb-3" style="color: #f39c12;">Suscribite a nuestro Newsletter</h3>
+                    <form action="#">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Tu correo electrónico" required>
+                            <button type="submit" class="btn btn-warning text-white fw-bold" style="background-color: #f39c12; border: none;">Suscribirme</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="col-12 col-md-3 text-center text-md-start">
+                    <h3 class="h5 mb-3" style="color: #f39c12;">Seguinos</h3>
+                    <div class="d-flex gap-3 justify-content-center justify-content-md-start">
+                        <a href="#" class="icono-sprite facebook" aria-label="Visitar nuestro perfil de Facebook"></a>
+                        <a href="#" class="icono-sprite instagram" aria-label="Ver nuestras fotos en Instagram"></a>
+                        <a href="#" class="icono-sprite twitter" aria-label="Seguirnos en Twitter"></a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <h3 class="h5 mb-3" style="color: #f39c12;">Encontranos</h3>
+                    <div class="ratio ratio-4x3 shadow-sm rounded overflow-hidden">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d115132.86107248384!2d-65.38368817343202!3d-24.18324403332029!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x941b0f4957b7f1e7%3A0x6b4cf84f04c6411b!2sSan%20Salvador%20de%20Jujuy%2C%20Jujuy!5e0!3m2!1ses!2sar!4v1700000000000!5m2!1ses!2sar" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="mt-5 mb-3" style="border-color: rgba(255, 255, 255, 0.1);">
+            <p class="text-center mb-0 small" style="color: #aaaaaa;">© 2026 Viajes y Turismo. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        var botonTema = document.getElementById("btn-tema");
+        
+        // 1. Al cargar la página, revisamos si estaba activado
+        if (localStorage.getItem("temaOscuro") === "activado") {
+            document.body.classList.add("dark-mode");
+            botonTema.textContent = "☀️"; // Como está oscuro, mostramos el sol
+        }
+
+        // 2. Al hacer clic...
+        botonTema.addEventListener("click", function() {
+            document.body.classList.toggle("dark-mode");
+            
+            if (document.body.classList.contains("dark-mode")) {
+                botonTema.textContent = "☀️";
+                localStorage.setItem("temaOscuro", "activado");
+            } else {
+                botonTema.textContent = "🌙";
+                localStorage.setItem("temaOscuro", "desactivado");
+            }
+        });
+    </script>
+    
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            
+            // 1. FILTRO DEL BLOG (Igual que en Destinos)
+            $('#filtros-blog button').click(function(){
+                // Pintamos el botón activo
+                $('#filtros-blog button').removeClass('btn-warning text-white activo').addClass('btn-outline-secondary');
+                $(this).removeClass('btn-outline-secondary').addClass('btn-warning text-white activo');
+
+                var categoria = $(this).data('filtro');
+
+                // Ocultamos y mostramos según la categoría
+                if(categoria === 'todos'){
+                    $('.articulo-blog').show(400);
+                } else {
+                    $('.articulo-blog').hide();
+                    $('.articulo-blog').filter('.' + categoria).show(400);
+                }
+            });
+
+
+            // 2. SIMULADOR DE COMENTARIOS
+            $('#btn-comentar').click(function() {
+                var texto = $('#input-comentario').val(); // Leemos lo que escribió el usuario
+                
+                // Si el texto NO está vacío...
+                if (texto.trim() !== "") {
+                    // Armamos un pedacito de HTML nuevo con su mensaje
+                    var nuevoComentario = '<div class="bg-light p-2 rounded mb-2 small border" style="display:none;"><strong>Vos:</strong> ' + texto + '</div>';
+                    
+                    // Lo "pegamos" al final de la caja de comentarios y lo hacemos aparecer suavemente (fadeIn)
+                    $('#caja-comentarios').append(nuevoComentario);
+                    $('#caja-comentarios').children().last().fadeIn(500);
+                    
+                    // Actualizamos el número del contador contando cuántos comentarios hay ahora
+                    var cantidad = $('#caja-comentarios').children().length;
+                    $('#contador-comentarios').text(cantidad);
+                    
+                    // Limpiamos la cajita de texto para que escriba otro
+                    $('#input-comentario').val('');
+                }
+            });
+
+
+            // 3. ANIMACIONES AL HACER SCROLL
+            // Primero, preparamos las tarjetas: las hacemos invisibles y las empujamos 50px hacia abajo
+            $('.animacion-scroll').css({
+                'opacity': 0, 
+                'transform': 'translateY(50px)',
+                'transition': 'all 0.8s ease-out' // Esto hace que el movimiento sea fluido
+            });
+
+            // Cada vez que el usuario mueve la rueda del mouse (scroll)
+            $(window).scroll(function() {
+                var posicionPantalla = $(window).scrollTop() + $(window).height(); // La línea inferior de lo que el usuario está viendo
+
+                // Revisamos cada tarjeta una por una...
+                $('.animacion-scroll').each(function() {
+                    var posicionTarjeta = $(this).offset().top; // A qué altura está la tarjeta en la página
+                    
+                    // Si la pantalla ya llegó a donde está la tarjeta...
+                    if (posicionPantalla > posicionTarjeta + 50) {
+                        // La hacemos visible y la devolvemos a su posición original (0)
+                        $(this).css({
+                            'opacity': 1,
+                            'transform': 'translateY(0)'
+                        });
+                    }
+                });
+            });
+            
+            // Simulamos un movimiento del mouse apenas carga la página para que aparezcan los primeros artículos
+            $(window).trigger('scroll');
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
